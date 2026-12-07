@@ -5,15 +5,15 @@
 class Lerd < Formula
   desc "Local Laravel development environment for Linux and macOS"
   homepage "https://lerd.sh"
-  version "1.39.3"
+  version "2.0.0"
   license "MIT"
 
   depends_on "podman" if OS.mac?
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/lerd-env/lerd/releases/download/v1.39.3/lerd_1.39.3_darwin_amd64.tar.gz"
-      sha256 "bbe23166bae5168f77942a24202aea10eb5e345268a39935780567f12355527f"
+      url "https://github.com/lerd-env/lerd/releases/download/v2.0.0/lerd_2.0.0_darwin_amd64.tar.gz"
+      sha256 "80004d6ad54660d401b3401d4290ef1caf49d6f567eadd7471d669ccbe1fb364"
 
       define_method(:install) do
         bin.install "lerd"
@@ -21,8 +21,8 @@ class Lerd < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/lerd-env/lerd/releases/download/v1.39.3/lerd_1.39.3_darwin_arm64.tar.gz"
-      sha256 "f44e221431674995998a0e00db3c97c0a15d545ad3b43afec0e4a25583076a47"
+      url "https://github.com/lerd-env/lerd/releases/download/v2.0.0/lerd_2.0.0_darwin_arm64.tar.gz"
+      sha256 "ff7fdbb8ddbe11b31bbd5385388637e629d440bc52d616efd74ac01994914024"
 
       define_method(:install) do
         bin.install "lerd"
@@ -33,16 +33,16 @@ class Lerd < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/lerd-env/lerd/releases/download/v1.39.3/lerd_1.39.3_linux_amd64.tar.gz"
-      sha256 "ff2f12e67e712930d774eca62ca960a5f509b1e49da10493170fcce279436ca9"
+      url "https://github.com/lerd-env/lerd/releases/download/v2.0.0/lerd_2.0.0_linux_amd64.tar.gz"
+      sha256 "81cd34d28e9c16cf7596512918db0f8a9cc1725db7d6dda55ec829c4a8506ed4"
       define_method(:install) do
         bin.install "lerd"
         bin.install "lerd-tray" if File.exist?("lerd-tray")
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/lerd-env/lerd/releases/download/v1.39.3/lerd_1.39.3_linux_arm64.tar.gz"
-      sha256 "907bb1f052d47438638126b06cf06563c85632c05b7f2eab2deb79f587b027b7"
+      url "https://github.com/lerd-env/lerd/releases/download/v2.0.0/lerd_2.0.0_linux_arm64.tar.gz"
+      sha256 "a50597a43a7182e078d23d8285ecb5d3bb62395be51e7f7efd4d3eb60e6b7cce"
       define_method(:install) do
         bin.install "lerd"
         bin.install "lerd-tray" if File.exist?("lerd-tray")
