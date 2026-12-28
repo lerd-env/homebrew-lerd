@@ -5,15 +5,15 @@
 class Lerd < Formula
   desc "Local Laravel development environment for Linux and macOS"
   homepage "https://lerd.sh"
-  version "2.0.2"
+  version "2.0.3"
   license "MIT"
 
   depends_on "podman" if OS.mac?
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/lerd-env/lerd/releases/download/v2.0.2/lerd_2.0.2_darwin_amd64.tar.gz"
-      sha256 "86db2c9d4724c323d0feacc3bab9ee2221b70e35a7a89d4b627a883556cf2c39"
+      url "https://github.com/lerd-env/lerd/releases/download/v2.0.3/lerd_2.0.3_darwin_amd64.tar.gz"
+      sha256 "47be0bc44b3954fdb53b7a7a180d1fe50687f1de4a27d28d00bd8d0072fa7e5d"
 
       define_method(:install) do
         bin.install "lerd"
@@ -21,8 +21,8 @@ class Lerd < Formula
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/lerd-env/lerd/releases/download/v2.0.2/lerd_2.0.2_darwin_arm64.tar.gz"
-      sha256 "26e868d068a5803900092774974e694b3e368090109c38c0020ca96c9fae5863"
+      url "https://github.com/lerd-env/lerd/releases/download/v2.0.3/lerd_2.0.3_darwin_arm64.tar.gz"
+      sha256 "26e740f95f466dd8c8ab41a446218c081c25a20dfe35bc3867289566b9ed9ebc"
 
       define_method(:install) do
         bin.install "lerd"
@@ -33,16 +33,16 @@ class Lerd < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/lerd-env/lerd/releases/download/v2.0.2/lerd_2.0.2_linux_amd64.tar.gz"
-      sha256 "a5289da04420e9cc74b34f7fc83949e8bb057eddc2916ff64e38e42af470955d"
+      url "https://github.com/lerd-env/lerd/releases/download/v2.0.3/lerd_2.0.3_linux_amd64.tar.gz"
+      sha256 "0ff6f21a15c5da8cf1cf4b0fa9162db3f1153062222e66eacf09f6f604b546f6"
       define_method(:install) do
         bin.install "lerd"
         bin.install "lerd-tray" if File.exist?("lerd-tray")
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/lerd-env/lerd/releases/download/v2.0.2/lerd_2.0.2_linux_arm64.tar.gz"
-      sha256 "7c8210fc6e5f819d790ef8632750bd5b01345eed05f103a3bbed0c8e32d08825"
+      url "https://github.com/lerd-env/lerd/releases/download/v2.0.3/lerd_2.0.3_linux_arm64.tar.gz"
+      sha256 "66c4d65da9da610227751a41fa5103758823039d077d2e2cc8b816e4c91884f3"
       define_method(:install) do
         bin.install "lerd"
         bin.install "lerd-tray" if File.exist?("lerd-tray")
@@ -68,7 +68,7 @@ class Lerd < Formula
   end
 
   def caveats
-    <<~EOS
+    <<~'EOS'
       To finish setting up Lerd, run:
         lerd install
 
